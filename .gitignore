@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+export/
+content/
+sync-map.json
+*.log
+caddy-root.crt
