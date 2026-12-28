@@ -85,7 +85,17 @@ jobs:
           cache: "npm"
       - run: npm ci
       - name: npm audit
-        run: npm audit --audit-level=high
+        # Dependency-audit findings (mostly pre-existing, transitive via
+        # notion-downloader) can be waived by a maintainer with the
+        # `ci-exception` label. gitleaks and semgrep below stay hard-blocking.
+        run: |
+          if npm audit --audit-level=high; then
+            echo "No high-severity advisories."
+          elif ${{ contains(github.event.pull_request.labels.*.name, 'ci-exception') }}; then
+            echo "::warning::High-severity npm advisories tolerated via ci-exception label."
+          else
+            exit 1
+          fi
       - name: semgrep
         run: |
           pip install semgrep==1.164.0
