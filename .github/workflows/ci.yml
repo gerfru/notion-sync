@@ -19,6 +19,9 @@ jobs:
   check-pr-size:
     name: PR Size Check
     runs-on: ubuntu-latest
+    # A maintainer can waive the size limit for a reviewed large change by
+    # applying the `ci-exception` label to the PR.
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci-exception') }}
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
@@ -82,7 +85,17 @@ jobs:
           cache: "npm"
       - run: npm ci
       - name: npm audit
-        run: npm audit --audit-level=high
+        # Dependency-audit findings (mostly pre-existing, transitive via
+        # notion-downloader) can be waived by a maintainer with the
+        # `ci-exception` label. gitleaks and semgrep below stay hard-blocking.
+        run: |
+          if npm audit --audit-level=high; then
+            echo "No high-severity advisories."
+          elif ${{ contains(github.event.pull_request.labels.*.name, 'ci-exception') }}; then
+            echo "::warning::High-severity npm advisories tolerated via ci-exception label."
+          else
+            exit 1
+          fi
       - name: semgrep
         run: |
           pip install semgrep==1.164.0
