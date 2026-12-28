@@ -6,3 +6,14 @@ content/
 sync-map.json
 *.log
 caddy-root.crt
+
+# Phase 1b inventory reports (may contain titles/structure - keep out of VCS)
+inventory-report.json
+inventory-summary.md
+
+# Phase 2 migration artifacts (ids + structure - keep out of VCS)
+migration-map.json
+migration-map.prod.json
+migration-report.json
+validation-report.json
+validation-report.md

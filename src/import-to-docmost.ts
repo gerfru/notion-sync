@@ -409,7 +409,7 @@ function rewriteInternalLinks(
     if (!targetEntry) return full // leave as-is; run again after target page exists
 
     // NOTE: Docmost's actual page URL scheme (slug/space prefix) wasn't verified against
-    // a live instance. Confirm this against docs.home.lab during the test run and adjust.
+    // a live instance. Confirm this against your Docmost instance during the test run and adjust.
     const baseUrl = requireEnv("DOCMOST_BASE_URL").replace(/\/$/, "")
     const url = `${baseUrl}/p/${targetEntry.docmostPageId}${fragment ? `#${fragment}` : ""}`
     return `[${label}](${url})`

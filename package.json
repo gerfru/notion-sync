@@ -13,6 +13,11 @@
     "export": "tsx src/export.ts",
     "import": "tsx src/import-to-docmost.ts",
     "list-spaces": "tsx src/list-spaces.ts",
+    "inventory": "tsx src/inventory.ts",
+    "archive": "tsx src/archive.ts",
+    "migrate": "tsx src/migrate-to-outline.ts",
+    "validate": "tsx src/validate-migration.ts",
+    "test": "tsx --test src/*.test.ts",
     "typecheck": "tsc --noEmit",
     "lint": "biome check src/",
     "format": "biome check --write src/"
